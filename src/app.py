@@ -1,8 +1,7 @@
 import streamlit as st
-import os
 import streamlit.components.v1 as components
 # We import the prediction logic directly from your api.py file
-from api import predict_internal 
+from api import model_metrics, predict_internal
 
 st.set_page_config(
     page_title="Walmart Strategic Analytics",
@@ -209,9 +208,9 @@ with tab2:
     st.title("Model Intelligence & Architecture")
     
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("MAE", "1,781.82", help="Mean Absolute Error")
-    m2.metric("RMSE", "3,732.26", help="Root Mean Square Error")
-    m3.metric("R² Score", "0.9711", help="Explained Variance")
+    m1.metric("MAE", f"{model_metrics['MAE']:,.2f}", help="Held-out test Mean Absolute Error")
+    m2.metric("RMSE", f"{model_metrics['RMSE']:,.2f}", help="Held-out test Root Mean Square Error")
+    m3.metric("R² Score", f"{model_metrics['R2']:.4f}", help="Held-out test explained variance")
     m4.metric("Algorithm", "Random Forest")
 
     st.divider()
